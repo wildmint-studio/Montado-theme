@@ -1,9 +1,10 @@
 <?php
 /**
- * Pattern: Home Editorial Features
+ * Pattern: Home Room Showcase
  *
- * Replaces the previous collection router with an editorial three-feature
- * composition while keeping the homepage content editable through theme options.
+ * A by-room showcase grid (bedrooms, lounge, hall, study, kitchen, home
+ * office) replacing the previous three-feature editorial composition, while
+ * keeping the homepage content editable through theme options.
  *
  * @package natrul
  */
@@ -11,47 +12,71 @@
 $theme_asset_base = trailingslashit( get_template_directory_uri() );
 $section_heading  = natrul_option( 'natrul_home_finder_heading', 'Explore cork differently.' );
 
-$features = [
+$rooms = [
 	[
-		'modifier' => 'quiet',
-		'title'    => natrul_option( 'natrul_home_finder_r1_name', 'Quiet spaces' ),
-		'desc'     => natrul_option( 'natrul_home_finder_r1_desc', 'Cork for bedrooms, studios and places designed around calm.' ),
+		'modifier' => 'bedrooms',
+		'title'    => natrul_option( 'natrul_home_finder_r1_name', 'Bedrooms' ),
+		'desc'     => natrul_option( 'natrul_home_finder_r1_desc', 'Warm underfoot, quiet by design.' ),
 		'url'      => natrul_option( 'natrul_home_ranges_r1_url', home_url( '/product-category/cork-flooring/' ) ),
 		'image'    => natrul_resolved_image_url( natrul_option( 'natrul_home_ranges_r1_image', $theme_asset_base . 'IMG_1088.JPEG' ) ),
 		'tone'     => '#d7c7b9',
 	],
 	[
-		'modifier' => 'living',
-		'title'    => natrul_option( 'natrul_home_finder_r2_name', 'Everyday living' ),
-		'desc'     => natrul_option( 'natrul_home_finder_r2_desc', 'Warm, resilient surfaces for kitchens and living spaces.' ),
+		'modifier' => 'lounge',
+		'title'    => natrul_option( 'natrul_home_finder_r2_name', 'Lounge' ),
+		'desc'     => natrul_option( 'natrul_home_finder_r2_desc', 'Everyday comfort with lasting character.' ),
 		'url'      => natrul_option( 'natrul_home_ranges_r2_url', home_url( '/product-category/cork-flooring/' ) ),
 		'image'    => natrul_resolved_image_url( natrul_option( 'natrul_home_ranges_r2_image', $theme_asset_base . 'IMG_1089.JPEG' ) ),
 		'tone'     => '#cdb9ab',
 	],
 	[
-		'modifier' => 'walls',
-		'title'    => natrul_option( 'natrul_home_finder_r3_name', 'Walls with texture' ),
-		'desc'     => natrul_option( 'natrul_home_finder_r3_desc', 'Cork used architecturally, bringing warmth, depth and natural character to vertical surfaces.' ),
-		'url'      => natrul_option( 'natrul_home_ranges_r3_url', home_url( '/product-category/walltrend/' ) ),
+		'modifier' => 'hall',
+		'title'    => natrul_option( 'natrul_home_finder_r3_name', 'Hall' ),
+		'desc'     => natrul_option( 'natrul_home_finder_r3_desc', 'Durable enough for daily footfall.' ),
+		'url'      => natrul_option( 'natrul_home_ranges_r3_url', home_url( '/product-category/cork-flooring/' ) ),
 		'image'    => natrul_resolved_image_url( natrul_option( 'natrul_home_ranges_r3_image', $theme_asset_base . 'IMG_1090.JPEG' ) ),
 		'tone'     => '#baa38f',
+	],
+	[
+		'modifier' => 'study',
+		'title'    => natrul_option( 'natrul_home_finder_r4_name', 'Study' ),
+		'desc'     => natrul_option( 'natrul_home_finder_r4_desc', 'A calm surface for focused spaces.' ),
+		'url'      => natrul_option( 'natrul_home_ranges_r4_url', home_url( '/product-category/cork-flooring/' ) ),
+		'image'    => natrul_resolved_image_url( natrul_option( 'natrul_home_ranges_r4_image', $theme_asset_base . 'IMG_1088.JPEG' ) ),
+		'tone'     => '#f0e8d8',
+	],
+	[
+		'modifier' => 'kitchen',
+		'title'    => natrul_option( 'natrul_home_finder_r5_name', 'Kitchen' ),
+		'desc'     => natrul_option( 'natrul_home_finder_r5_desc', 'Resilient warmth for busy rooms.' ),
+		'url'      => natrul_option( 'natrul_home_ranges_r5_url', home_url( '/product-category/cork-flooring/' ) ),
+		'image'    => natrul_resolved_image_url( natrul_option( 'natrul_home_ranges_r5_image', $theme_asset_base . 'IMG_1089.JPEG' ) ),
+		'tone'     => '#f0d4a0',
+	],
+	[
+		'modifier' => 'office',
+		'title'    => natrul_option( 'natrul_home_finder_r6_name', 'Home office' ),
+		'desc'     => natrul_option( 'natrul_home_finder_r6_desc', 'Grounded comfort for the working day.' ),
+		'url'      => natrul_option( 'natrul_home_ranges_r6_url', home_url( '/product-category/cork-flooring/' ) ),
+		'image'    => natrul_resolved_image_url( natrul_option( 'natrul_home_ranges_r6_image', $theme_asset_base . 'IMG_1090.JPEG' ) ),
+		'tone'     => '#B99A89',
 	],
 ];
 ?>
 <style>
-.montado-editorial {
+.montado-showcase {
 	padding: clamp(4rem, 7vw, 6.5rem) 0;
 	background: var(--wp--preset--color--surface);
 }
 
-.montado-editorial__inner {
+.montado-showcase__inner {
 	max-width: 1320px;
 	margin: 0 auto;
 	padding: 0 clamp(1.5rem, 5vw, 3rem);
 }
 
-.montado-editorial__heading {
-	max-width: 10ch;
+.montado-showcase__heading {
+	max-width: 12ch;
 	margin: 0 0 clamp(2rem, 3.6vw, 3.25rem);
 	font-family: var(--wp--preset--font-family--serif);
 	font-size: clamp(2.35rem, 4.5vw, 3.75rem);
@@ -61,47 +86,23 @@ $features = [
 	color: var(--wp--preset--color--ink);
 }
 
-.montado-editorial__grid {
+.montado-showcase__grid {
 	display: grid;
-	grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-	gap: clamp(1.5rem, 2.2vw, 2.5rem);
-	align-items: start;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1.25rem, 1.8vw, 1.75rem);
 }
 
-.montado-editorial__stack {
-	display: grid;
-	gap: clamp(1.5rem, 2.2vw, 2.5rem);
-}
-
-.montado-editorial__feature {
-	display: grid;
-	gap: clamp(1rem, 1.5vw, 1.4rem);
-	min-width: 0;
+.montado-showcase__room {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 4 / 5;
+	background: var(--room-tone, #d7c7b9);
 	color: inherit;
 	text-decoration: none;
 }
 
-.montado-editorial__feature--quiet {
-	grid-row: 1 / span 2;
-}
-
-.montado-editorial__media {
-	position: relative;
-	display: block;
-	overflow: hidden;
-	background: var(--feature-tone, #d7c7b9);
-}
-
-.montado-editorial__feature--quiet .montado-editorial__media {
-	aspect-ratio: 11 / 14;
-}
-
-.montado-editorial__feature--living .montado-editorial__media,
-.montado-editorial__feature--walls .montado-editorial__media {
-	aspect-ratio: 16 / 11;
-}
-
-.montado-editorial__image {
+.montado-showcase__image {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -109,119 +110,98 @@ $features = [
 	transition: transform 0.8s ease;
 }
 
-.montado-editorial__feature:hover .montado-editorial__image,
-.montado-editorial__feature:focus-visible .montado-editorial__image {
-	transform: scale(1.025);
+.montado-showcase__room:hover .montado-showcase__image,
+.montado-showcase__room:focus-visible .montado-showcase__image {
+	transform: scale(1.05);
 }
 
-.montado-editorial__copy {
+.montado-showcase__scrim {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(20, 16, 10, 0.72) 0%, rgba(20, 16, 10, 0.18) 45%, rgba(20, 16, 10, 0) 68%);
+	pointer-events: none;
+}
+
+.montado-showcase__copy {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
 	display: grid;
-	gap: 0.55rem;
-	max-width: 34rem;
+	gap: 0.3rem;
+	padding: clamp(1.1rem, 1.8vw, 1.6rem);
 }
 
-.montado-editorial__feature--quiet .montado-editorial__copy {
-	max-width: 29rem;
-}
-
-.montado-editorial__title {
+.montado-showcase__title {
 	display: block;
 	margin: 0;
 	font-family: var(--wp--preset--font-family--serif);
-	font-size: clamp(1.55rem, 2vw, 2rem);
+	font-size: clamp(1.3rem, 1.6vw, 1.6rem);
 	font-weight: 300;
-	line-height: 1.08;
-	letter-spacing: -0.015em;
-	color: var(--wp--preset--color--ink);
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+	color: #fff;
 }
 
-.montado-editorial__feature--quiet .montado-editorial__title {
-	font-size: clamp(1.85rem, 2.35vw, 2.5rem);
-}
-
-.montado-editorial__desc {
+.montado-showcase__desc {
 	display: block;
 	margin: 0;
+	max-width: 26ch;
 	font-family: var(--wp--preset--font-family--sans);
-	font-size: clamp(0.94rem, 1.02vw, 1.02rem);
+	font-size: 0.86rem;
 	font-weight: 300;
-	line-height: 1.78;
-	color: var(--wp--preset--color--ink-muted);
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.78);
 }
 
 @media (max-width: 1023px) {
-	.montado-editorial__grid {
-		grid-template-columns: 1fr;
+	.montado-showcase__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.montado-editorial__feature--quiet {
-		grid-row: auto;
-	}
-
-	.montado-editorial__stack {
-		gap: 2rem;
-	}
-
-	.montado-editorial__feature--quiet .montado-editorial__media,
-	.montado-editorial__feature--living .montado-editorial__media,
-	.montado-editorial__feature--walls .montado-editorial__media {
-		aspect-ratio: 16 / 10;
-	}
-
-	.montado-editorial__heading {
+	.montado-showcase__heading {
 		max-width: none;
 	}
 }
 
 @media (max-width: 767px) {
-	.montado-editorial {
+	.montado-showcase {
 		padding: 3.5rem 0;
 	}
 
-	.montado-editorial__inner {
+	.montado-showcase__inner {
 		padding: 0 1.25rem;
 	}
 
-	.montado-editorial__grid,
-	.montado-editorial__stack {
-		gap: 1.75rem;
+	.montado-showcase__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.85rem;
 	}
 
-	.montado-editorial__feature--quiet .montado-editorial__media,
-	.montado-editorial__feature--living .montado-editorial__media,
-	.montado-editorial__feature--walls .montado-editorial__media {
-		aspect-ratio: 6 / 5;
+	.montado-showcase__room {
+		aspect-ratio: 3 / 4;
+	}
+
+	.montado-showcase__desc {
+		display: none;
 	}
 }
 </style>
 
-<section class="montado-editorial" aria-labelledby="montado-editorial-heading">
-	<div class="montado-editorial__inner">
-		<h2 class="montado-editorial__heading" id="montado-editorial-heading"><?php echo esc_html( $section_heading ); ?></h2>
-		<div class="montado-editorial__grid">
-			<a class="montado-editorial__feature montado-editorial__feature--<?php echo esc_attr( $features[0]['modifier'] ); ?>" href="<?php echo esc_url( $features[0]['url'] ); ?>">
-				<span class="montado-editorial__media" style="--feature-tone: <?php echo esc_attr( $features[0]['tone'] ); ?>;">
-					<img class="montado-editorial__image" src="<?php echo esc_url( $features[0]['image'] ); ?>" alt="<?php echo esc_attr( $features[0]['title'] ); ?>">
-				</span>
-				<span class="montado-editorial__copy">
-					<span class="montado-editorial__title"><?php echo esc_html( $features[0]['title'] ); ?></span>
-					<span class="montado-editorial__desc"><?php echo esc_html( $features[0]['desc'] ); ?></span>
+<section class="montado-showcase" aria-labelledby="montado-showcase-heading">
+	<div class="montado-showcase__inner">
+		<h2 class="montado-showcase__heading" id="montado-showcase-heading"><?php echo esc_html( $section_heading ); ?></h2>
+		<div class="montado-showcase__grid">
+			<?php foreach ( $rooms as $room ) : ?>
+			<a class="montado-showcase__room montado-showcase__room--<?php echo esc_attr( $room['modifier'] ); ?>" href="<?php echo esc_url( $room['url'] ); ?>" style="--room-tone: <?php echo esc_attr( $room['tone'] ); ?>;">
+				<img class="montado-showcase__image" src="<?php echo esc_url( $room['image'] ); ?>" alt="<?php echo esc_attr( $room['title'] ); ?>" loading="lazy">
+				<span class="montado-showcase__scrim" aria-hidden="true"></span>
+				<span class="montado-showcase__copy">
+					<span class="montado-showcase__title"><?php echo esc_html( $room['title'] ); ?></span>
+					<span class="montado-showcase__desc"><?php echo esc_html( $room['desc'] ); ?></span>
 				</span>
 			</a>
-
-			<div class="montado-editorial__stack">
-				<?php foreach ( array_slice( $features, 1 ) as $feature ) : ?>
-				<a class="montado-editorial__feature montado-editorial__feature--<?php echo esc_attr( $feature['modifier'] ); ?>" href="<?php echo esc_url( $feature['url'] ); ?>">
-					<span class="montado-editorial__media" style="--feature-tone: <?php echo esc_attr( $feature['tone'] ); ?>;">
-						<img class="montado-editorial__image" src="<?php echo esc_url( $feature['image'] ); ?>" alt="<?php echo esc_attr( $feature['title'] ); ?>">
-					</span>
-					<span class="montado-editorial__copy">
-						<span class="montado-editorial__title"><?php echo esc_html( $feature['title'] ); ?></span>
-						<span class="montado-editorial__desc"><?php echo esc_html( $feature['desc'] ); ?></span>
-					</span>
-				</a>
-				<?php endforeach; ?>
-			</div>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
