@@ -1,0 +1,78 @@
+<!-- wp:group {"tagName":"header","className":"natrul-nav","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<header class="wp-block-group natrul-nav" id="natrulNav">
+
+	<!-- wp:group {"className":"natrul-nav__logo-wrap","layout":{"type":"flex"}} -->
+	<div class="wp-block-group natrul-nav__logo-wrap">
+		<!-- wp:site-title {"level":0,"isLink":true,"style":{"typography":{"fontSize":"0rem"}}} /-->
+		<!-- wp:html -->
+		<a href="/" class="natrul-nav__logo-link" aria-label="Montado home">
+			<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28" aria-hidden="true" focusable="false">
+				<circle cx="20" cy="20" r="18" stroke="white" stroke-width="1.5" fill="none"/>
+				<path d="M20 8 C14 8 10 13 10 20 C10 27 14 32 20 32 C26 32 28 27 28 20" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+				<circle cx="20" cy="20" r="3" fill="white"/>
+				<path d="M20 20 L20 11" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+			</svg>
+		</a>
+		<!-- /wp:html -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"className":"natrul-nav__right","layout":{"type":"flex","verticalAlignment":"center"}} -->
+	<div class="wp-block-group natrul-nav__right">
+
+		<!-- wp:html -->
+		<nav class="natrul-nav__desktop" aria-label="Primary navigation">
+			<a href="/product-category/cork-flooring/">Floors</a>
+			<a href="/product-category/wallcoverings/">Walls</a>
+			<a href="/order-a-sample/">Samples</a>
+			<a href="/why-cork/">Why Cork</a>
+			<a href="/cork-flooring-installation/">Installation</a>
+			<a href="/contract/">Trade</a>
+			<a href="/questions/">FAQ</a>
+			<a href="/contact/">Contact</a>
+		</nav>
+
+		<a class="natrul-nav__cart" href="/cart/" aria-label="View cart">
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<path d="M6.5 7.25h11l-.65 6.45a2 2 0 0 1-1.99 1.8H9.14a2 2 0 0 1-1.99-1.8L6.5 7.25Z" stroke-width="1.5" stroke-linejoin="round"/>
+				<path d="M9.25 7.25V6a2.75 2.75 0 0 1 5.5 0v1.25" stroke-width="1.5" stroke-linecap="round"/>
+				<path d="M9.75 10.25v2.5M14.25 10.25v2.5" stroke-width="1.5" stroke-linecap="round"/>
+			</svg>
+			<span class="natrul-nav__cart-count" data-natrul-cart-count>0</span>
+		</a>
+
+		<button class="natrul-nav__burger" id="natrulBurger" aria-label="Open menu" aria-expanded="false" aria-controls="natrulMobileMenu">
+			<span class="natrul-nav__burger-bar"></span>
+			<span class="natrul-nav__burger-bar"></span>
+			<span class="natrul-nav__burger-bar"></span>
+		</button>
+		<!-- /wp:html -->
+
+	</div>
+	<!-- /wp:group -->
+
+</header>
+<!-- /wp:group -->
+
+<!-- Mobile menu overlay -->
+<!-- wp:html -->
+<div class="natrul-mobile-menu" id="natrulMobileMenu" aria-hidden="true">
+	<div class="natrul-mobile-menu__inner">
+		<button class="natrul-mobile-menu__close" id="natrulMobileClose" aria-label="Close menu">
+			<span></span>
+			<span></span>
+		</button>
+		<nav class="natrul-mobile-menu__nav" aria-label="Mobile navigation">
+			<a href="/product-category/cork-flooring/">Floors</a>
+			<a href="/product-category/wallcoverings/">Walls</a>
+			<a href="/order-a-sample/">Samples</a>
+			<a href="/why-cork/">Why Cork</a>
+			<a href="/cork-flooring-installation/">Installation</a>
+			<a href="/contract/">Trade</a>
+			<a href="/questions/">FAQ</a>
+			<a href="/contact/">Contact</a>
+			<a href="/cart/">Cart</a>
+		</nav>
+	</div>
+</div>
+<!-- /wp:html -->

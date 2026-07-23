@@ -1,0 +1,286 @@
+/**
+ * Natrul Theme Admin Styles
+ * Settings page styling with modern UI.
+ */
+
+/* Settings page wrapper */
+.natrul-settings-wrap {
+	max-width: 1200px;
+}
+
+.natrul-settings-wrap h1 {
+	font-size: 1.75rem;
+	font-weight: 600;
+	color: #1d2327;
+	margin-bottom: 1.5rem;
+}
+
+/* Tab navigation */
+.natrul-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	margin-bottom: 0;
+	border-bottom: 1px solid #c3c4c7;
+}
+
+.natrul-tabs .nav-tab {
+	padding: 0.75rem 1rem;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: #50575e;
+	background: transparent;
+	border: 1px solid transparent;
+	border-bottom: none;
+	margin-bottom: -1px;
+	text-decoration: none;
+	transition: color 0.15s, background 0.15s;
+}
+
+.natrul-tabs .nav-tab:hover {
+	color: #135e96;
+	background: #f6f7f7;
+}
+
+.natrul-tabs .nav-tab-active,
+.natrul-tabs .nav-tab-active:hover {
+	color: #1d2327;
+	background: #fff;
+	border-color: #c3c4c7;
+	border-bottom-color: #fff;
+}
+
+/* Settings form */
+.natrul-settings-form {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-top: none;
+	padding: 1.5rem 2rem 2rem;
+}
+
+/* Section blocks */
+.natrul-settings-section {
+	margin-bottom: 2.5rem;
+	padding-bottom: 2rem;
+	border-bottom: 1px solid #e2e4e7;
+}
+
+.natrul-settings-section:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+
+.natrul-settings-section h2 {
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0 0 0.5rem;
+	padding: 0;
+}
+
+.natrul-settings-section > .description {
+	color: #646970;
+	font-size: 0.875rem;
+	margin-bottom: 1.5rem;
+}
+
+/* Form table adjustments */
+.natrul-settings-form .form-table {
+	margin-top: 0;
+}
+
+.natrul-settings-form .form-table th {
+	width: 220px;
+	padding: 1rem 0.75rem 1rem 0;
+	font-weight: 500;
+	color: #1d2327;
+}
+
+.natrul-settings-form .form-table td {
+	padding: 1rem 0;
+}
+
+.natrul-settings-form .form-table td .description {
+	margin-top: 0.5rem;
+	color: #646970;
+	font-size: 0.8125rem;
+}
+
+/* Media field styling */
+.natrul-media-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.natrul-media-preview {
+	background: #f0f0f1;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 0.5rem;
+	display: inline-block;
+	max-width: fit-content;
+}
+
+.natrul-media-preview img,
+.natrul-media-preview video {
+	display: block;
+	border-radius: 2px;
+	object-fit: cover;
+}
+
+.natrul-media-preview--video {
+	background: #1d2327;
+}
+
+.natrul-media-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.natrul-media-controls .regular-text {
+	flex: 1;
+	min-width: 200px;
+	max-width: 400px;
+}
+
+.natrul-media-controls .button {
+	flex-shrink: 0;
+}
+
+.natrul-media-select {
+	background: #2271b1 !important;
+	border-color: #2271b1 !important;
+	color: #fff !important;
+}
+
+.natrul-media-select:hover {
+	background: #135e96 !important;
+	border-color: #135e96 !important;
+}
+
+.natrul-media-remove {
+	color: #b32d2e !important;
+	border-color: #b32d2e !important;
+}
+
+.natrul-media-remove:hover {
+	background: #b32d2e !important;
+	color: #fff !important;
+}
+
+/* Input styling */
+.natrul-settings-form input[type="text"],
+.natrul-settings-form input[type="url"],
+.natrul-settings-form select {
+	font-size: 0.875rem;
+}
+
+.natrul-settings-form input[type="text"]:focus,
+.natrul-settings-form input[type="url"]:focus,
+.natrul-settings-form select:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* Submit button area */
+.natrul-settings-form .submit {
+	margin-top: 1.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid #e2e4e7;
+}
+
+.natrul-settings-form .submit .button-primary {
+	padding: 0.5rem 1.5rem;
+	font-size: 0.875rem;
+	height: auto;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+	.natrul-tabs {
+		flex-direction: column;
+		border-bottom: none;
+	}
+
+	.natrul-tabs .nav-tab {
+		border: 1px solid #c3c4c7;
+		margin-bottom: -1px;
+		border-radius: 0;
+	}
+
+	.natrul-tabs .nav-tab:first-child {
+		border-radius: 4px 4px 0 0;
+	}
+
+	.natrul-tabs .nav-tab:last-child {
+		border-radius: 0 0 4px 4px;
+		margin-bottom: 0;
+	}
+
+	.natrul-tabs .nav-tab-active {
+		background: #2271b1;
+		color: #fff;
+		border-color: #2271b1;
+	}
+
+	.natrul-settings-form {
+		border-top: 1px solid #c3c4c7;
+		padding: 1rem;
+	}
+
+	.natrul-settings-form .form-table th {
+		width: auto;
+		display: block;
+		padding-bottom: 0.25rem;
+	}
+
+	.natrul-settings-form .form-table td {
+		display: block;
+		padding-top: 0;
+	}
+
+	.natrul-media-controls {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.natrul-media-controls .regular-text {
+		max-width: none;
+	}
+}
+
+/* Notice styling */
+.natrul-settings-wrap .notice {
+	margin: 1rem 0;
+}
+
+/* Section number badges (optional enhancement) */
+.natrul-tabs .nav-tab::before {
+	content: attr(data-section-num);
+	display: inline-block;
+	width: 1.25rem;
+	height: 1.25rem;
+	line-height: 1.25rem;
+	text-align: center;
+	font-size: 0.625rem;
+	font-weight: 600;
+	background: #dcdcde;
+	color: #50575e;
+	border-radius: 50%;
+	margin-right: 0.5rem;
+}
+
+.natrul-tabs .nav-tab-active::before {
+	background: #2271b1;
+	color: #fff;
+}
+
+.natrul-tabs .nav-tab[href*="tab=general"]::before {
+	content: "⚙";
+	background: transparent;
+	font-size: 0.875rem;
+}

@@ -1,0 +1,90 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:html -->
+<div class="natrul-articles-hero">
+	<div class="natrul-articles-hero__inner">
+		<p class="natrul-eyebrow">Montado</p>
+		<h1 class="natrul-page-hero__title">Articles</h1>
+		<p class="natrul-page-hero__sub">Cork, interiors, material thinking, and the longer view.</p>
+	</div>
+	<div class="natrul-articles-hero__rule" aria-hidden="true"></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"natrul-articles-grid-section","layout":{"type":"constrained"}} -->
+<div class="wp-block-group natrul-articles-grid-section">
+
+	<!-- wp:query {"query":{"perPage":12,"offset":0,"postType":"post","order":"desc","orderBy":"date"}} -->
+	<div class="wp-block-query">
+
+		<!-- wp:post-template {"className":"natrul-articles-grid"} -->
+
+			<!-- wp:html -->
+			<article class="natrul-article-card">
+				<a class="natrul-article-card__link" href="#">
+
+					<div class="natrul-article-card__image-wrap">
+						<!-- wp:post-featured-image {"isLink":false,"aspectRatio":"3/2","className":"natrul-article-card__image"} /-->
+					</div>
+
+					<div class="natrul-article-card__body">
+						<p class="natrul-article-card__date">
+							<!-- wp:post-date {"format":"j F Y","className":"natrul-article-card__date-inner"} /-->
+						</p>
+						<h2 class="natrul-article-card__title">
+							<!-- wp:post-title {"isLink":false} /-->
+						</h2>
+						<p class="natrul-article-card__excerpt">
+							<!-- wp:post-excerpt {"moreText":"","showMoreOnNewLine":false,"excerptLength":20} /-->
+						</p>
+						<span class="natrul-article-card__cta">Read <span aria-hidden="true">&rarr;</span></span>
+					</div>
+
+				</a>
+			</article>
+			<!-- /wp:html -->
+
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-pagination {"className":"natrul-articles-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:html -->
+			<p class="natrul-articles-empty">No articles yet. Check back soon.</p>
+			<!-- /wp:html -->
+		<!-- /wp:query-no-results -->
+
+	</div>
+	<!-- /wp:query -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<?php
+$instagram     = 'https://www.instagram.com/natrul_official';
+$facebook      = 'https://www.facebook.com/natrulofficial';
+$apple_podcast = 'https://podcasts.apple.com/gb/podcast/the-natrul-podcast/id1814542017';
+$spotify       = 'https://open.spotify.com/show/4FzPeWLbQ3GrEWMRuvjlSE';
+?>
+<div class="natrul-articles-social">
+	<div class="natrul-articles-social__inner">
+		<p class="natrul-eyebrow" style="text-align:center;">Follow &amp; Listen</p>
+		<div class="natrul-articles-social__links">
+			<a href="<?php echo esc_url( $instagram ); ?>" target="_blank" rel="noopener noreferrer" class="natrul-articles-social__link">Instagram</a>
+			<span class="natrul-articles-social__dot" aria-hidden="true">&middot;</span>
+			<a href="<?php echo esc_url( $facebook ); ?>" target="_blank" rel="noopener noreferrer" class="natrul-articles-social__link">Facebook</a>
+			<span class="natrul-articles-social__dot" aria-hidden="true">&middot;</span>
+			<a href="<?php echo esc_url( $apple_podcast ); ?>" target="_blank" rel="noopener noreferrer" class="natrul-articles-social__link natrul-articles-social__link--podcast">Apple Podcasts</a>
+			<span class="natrul-articles-social__dot" aria-hidden="true">&middot;</span>
+			<a href="<?php echo esc_url( $spotify ); ?>" target="_blank" rel="noopener noreferrer" class="natrul-articles-social__link natrul-articles-social__link--podcast">Spotify</a>
+		</div>
+	</div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

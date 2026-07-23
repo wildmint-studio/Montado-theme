@@ -1,0 +1,60 @@
+/* Natrul — editor.css
+   Applied inside the block editor to mirror frontend styles.
+   Scoped to .editor-styles-wrapper by WordPress.
+*/
+
+.editor-styles-wrapper {
+	font-family: var(--wp--preset--font-family--sans);
+	font-weight: 300;
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink);
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+	font-family: var(--wp--preset--font-family--serif);
+	font-weight: 300;
+	line-height: 1.1;
+}
+
+.editor-styles-wrapper p { font-weight: 300; line-height: 1.75; }
+
+/* Section colour previews */
+.editor-styles-wrapper .wp-block-group.is-style-natrul-dark {
+	background: var(--wp--preset--color--dark);
+	color: var(--wp--preset--color--white);
+	padding: 2rem;
+	border-radius: 4px;
+}
+
+/* Full-picture section: editor used uniform 2rem padding — too tight vs cream band above */
+.editor-styles-wrapper .wp-block-group.natrul-dark-features-section {
+	padding-top: clamp(4.5rem, 12vw, 8.5rem) !important;
+	padding-bottom: 5rem !important;
+	padding-left: 2rem !important;
+	padding-right: 2rem !important;
+}
+
+.editor-styles-wrapper .wp-block-group.is-style-natrul-dark-olive {
+	background: var(--wp--preset--color--dark-olive);
+	color: var(--wp--preset--color--white);
+	padding: 2rem;
+	border-radius: 4px;
+}
+
+.editor-styles-wrapper .wp-block-group.is-style-natrul-peach {
+	background: var(--wp--preset--color--peach);
+	padding: 2rem;
+	border-radius: 4px;
+}
+
+.editor-styles-wrapper .wp-block-group.is-style-natrul-forest {
+	background: var(--wp--preset--color--forest);
+	color: var(--wp--preset--color--white);
+	padding: 2rem;
+	border-radius: 4px;
+}

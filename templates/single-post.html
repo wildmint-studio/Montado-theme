@@ -1,0 +1,78 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:html -->
+<article class="natrul-single-article">
+
+	<!-- Article header -->
+	<header class="natrul-single-article__header">
+		<div class="natrul-single-article__header-inner">
+			<p class="natrul-eyebrow">
+				<a href="/articles/" class="natrul-single-article__back">Articles</a>
+			</p>
+			<!-- wp:post-title {"level":1,"className":"natrul-single-article__title"} /-->
+			<p class="natrul-single-article__date">
+				<!-- wp:post-date {"format":"j F Y"} /-->
+			</p>
+			<div class="natrul-single-article__rule" aria-hidden="true"></div>
+		</div>
+	</header>
+
+	<!-- Featured image -->
+	<div class="natrul-single-article__image-wrap">
+		<!-- wp:post-featured-image {"aspectRatio":"16/7","className":"natrul-single-article__image"} /-->
+	</div>
+
+	<!-- Body -->
+	<div class="natrul-single-article__body">
+		<!-- wp:post-content {"className":"natrul-single-article__content"} /-->
+	</div>
+
+	<!-- Social strip -->
+	<?php
+	$instagram     = 'https://www.instagram.com/natrul_official';
+	$facebook      = 'https://www.facebook.com/natrulofficial';
+	$apple_podcast = 'https://podcasts.apple.com/gb/podcast/the-natrul-podcast/id1814542017';
+	$spotify       = 'https://open.spotify.com/show/4FzPeWLbQ3GrEWMRuvjlSE';
+	?>
+	<div class="natrul-articles-social natrul-articles-social--article">
+		<div class="natrul-articles-social__inner">
+			<p class="natrul-eyebrow" style="text-align:center;">Follow &amp; Listen</p>
+			<div class="natrul-articles-social__links">
+				<a href="<?php echo esc_url( $instagram ); ?>" target="_blank" rel="noopener noreferrer" class="natrul-articles-social__link">Instagram</a>
+				<span class="natrul-articles-social__dot" aria-hidden="true">&middot;</span>
+				<a href="<?php echo esc_url( $facebook ); ?>" target="_blank" rel="noopener noreferrer" class="natrul-articles-social__link">Facebook</a>
+				<span class="natrul-articles-social__dot" aria-hidden="true">&middot;</span>
+				<a href="<?php echo esc_url( $apple_podcast ); ?>" target="_blank" rel="noopener noreferrer" class="natrul-articles-social__link natrul-articles-social__link--podcast">Apple Podcasts</a>
+				<span class="natrul-articles-social__dot" aria-hidden="true">&middot;</span>
+				<a href="<?php echo esc_url( $spotify ); ?>" target="_blank" rel="noopener noreferrer" class="natrul-articles-social__link natrul-articles-social__link--podcast">Spotify</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- Related articles -->
+	<div class="natrul-related-articles">
+		<div class="natrul-related-articles__inner">
+			<p class="natrul-eyebrow" style="text-align:center;">More articles</p>
+			<!-- wp:query {"query":{"perPage":3,"postType":"post","order":"desc","orderBy":"date"},"className":"natrul-related-articles__grid"} -->
+			<div class="wp-block-query natrul-related-articles__grid">
+				<!-- wp:post-template {"className":"natrul-related-articles__list"} -->
+					<article class="natrul-article-card natrul-article-card--small">
+						<a class="natrul-article-card__link">
+							<!-- wp:post-featured-image {"isLink":false,"aspectRatio":"3/2","className":"natrul-article-card__image"} /-->
+							<div class="natrul-article-card__body">
+								<p class="natrul-article-card__date"><!-- wp:post-date {"format":"j F Y"} /--></p>
+								<h3 class="natrul-article-card__title"><!-- wp:post-title {"isLink":false} /--></h3>
+								<span class="natrul-article-card__cta">Read <span aria-hidden="true">&rarr;</span></span>
+							</div>
+						</a>
+					</article>
+				<!-- /wp:post-template -->
+			</div>
+			<!-- /wp:query -->
+		</div>
+	</div>
+
+</article>
+<!-- /wp:html -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
